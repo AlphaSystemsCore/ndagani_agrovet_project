@@ -24,6 +24,31 @@ public class User {
         this.password = password;
         this.role = role;
     }
+
+    private String getUsername(){
+        return  this.username;
+    }
+    private int getUserId(){
+        return this.user_id;
+    }
+    private String getHashedPassword(){
+        return this.password;
+    }
+    private Role getRole(){
+        return this.role;
+    }
+
+    // TO CONSIDER THIS LATER
+    private void setPassword(String plainText){
+        this.password = PasswordHandler.hashPassword(plainText);
+    }
+    private void setUserName(String username){
+        this.username = username;
+    }
+    private  void setRole(Role role){
+        this.role = role;
+
+    }
         
     
     
