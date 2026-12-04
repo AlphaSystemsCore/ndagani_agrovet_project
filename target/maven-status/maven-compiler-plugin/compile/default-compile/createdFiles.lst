@@ -1,1 +1,4 @@
-main/java/com/ndaganiAgro/Main.class
+com/ndaganiAgro/Utils/PasswordHandler.class
+com/ndaganiAgro/DAO/DBSetup.class
+com/ndaganiAgro/DBConnection/DatabaseConnection.class
+com/ndaganiAgro/Main.class
