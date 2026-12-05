@@ -25,27 +25,27 @@ public class User {
         this.role = role;
     }
 
-    private String getUsername(){
+    public String getUsername(){
         return  this.username;
     }
-    private int getUserId(){
+    public int getUserId(){
         return this.user_id;
     }
-    private String getHashedPassword(){
+    public String getHashedPassword(){
         return this.password;
     }
-    private Role getRole(){
+    public Role getRole(){
         return this.role;
     }
 
     // TO CONSIDER THIS LATER
-    private void setPassword(String plainText){
+    public void setPassword(String plainText){
         this.password = PasswordHandler.hashPassword(plainText);
     }
-    private void setUserName(String username){
+    public void setUserName(String username){
         this.username = username;
     }
-    private  void setRole(Role role){
+    public  void setRole(Role role){
         this.role = role;
 
     }
