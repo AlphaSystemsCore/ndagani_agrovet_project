@@ -1,11 +1,10 @@
 com/ndaganiAgro/Model/Sale_Item.class
 com/ndaganiAgro/Model/Role.class
 com/ndaganiAgro/Model/User.class
-com/ndaganiAgro/Model/Product.class
 com/ndaganiAgro/DAO/DBSetup.class
+com/ndaganiAgro/Model/Product.class
 com/ndaganiAgro/DAO/UserDao.class
 com/ndaganiAgro/Model/Sale.class
 com/ndaganiAgro/Utils/PasswordHandler.class
 com/ndaganiAgro/DBConnection/DatabaseConnection.class
-com/ndaganiAgro/Main.class
 com/ndaganiAgro/DAO/ProductDao.class
