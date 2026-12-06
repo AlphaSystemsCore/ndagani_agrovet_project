@@ -10,9 +10,10 @@ public class Main {
     public static void main(String [] args){
         System.out.println("Program started");
         UserDao userdao = new UserDao();
-        User user = new User("Bram Cohen", "bram1234.",Role.ADMIN );
-        System.out.println(userdao.createUser(user));
-
+        User user = new User("Abdi Sharkur", "abdi1234.", Role.ADMIN);
+        Boolean isCreated = userdao.createUser(user);  
+        System.out.println("IS user created: " + isCreated)    ;
+        
         
 
     }

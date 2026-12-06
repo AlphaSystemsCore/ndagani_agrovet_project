@@ -5,6 +5,8 @@ import com.ndaganiAgro.DBConnection.DatabaseConnection;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
 import com.ndaganiAgro.Model.Role;
 
 public class UserDao {
@@ -12,7 +14,7 @@ public class UserDao {
     public  boolean createUser(User user){
 
         String sql = "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?);";
-        
+
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)){
                 pstmt.setString(1, user.getUsername());
@@ -28,7 +30,31 @@ public class UserDao {
     }
 
     }
-    public void getUser(){}
+    public User getUserById(int user_Id){
+        String sql = "SELECT * FROM users WHERE user_id = ?";
+        try(Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement(sql)){
+            pstmt.setInt(1, user_Id);
+
+            try(ResultSet rs = pstmt.executeQuery()){
+                if(rs.next()){
+                    int userId = rs.getInt("user_id");
+                    String username = rs.getString("username");
+                    String hashedPassword = rs.getString("password_hash");
+                    String roleStr = rs.getString("role");
+                    Role role = (roleStr != null ) ? Role.valueOf(roleStr.trim().toUpperCase()) : null;
+
+                    return  new User(userId, username, hashedPassword, role);
+                }
+        }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+           
+        }
+         return  null;
+    }
+
+
     public void deleteUser(){}
     public  void updateUser(){}
 }
