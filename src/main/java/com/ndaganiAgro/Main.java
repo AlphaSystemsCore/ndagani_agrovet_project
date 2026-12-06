@@ -7,24 +7,23 @@ import com.ndaganiAgro.Utils.PasswordHandler;
 import  com.ndaganiAgro.DAO.UserDao;
 import com.ndaganiAgro.Model.Role;
 import com.ndaganiAgro.Model.User;
+import javafx.fxml.FXMLLoader;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-public class Main {
+
+public class Main extend Application {
     public static void main(String [] args){
         System.out.println("Program started");
-        UserDao userdao = new UserDao();
-        // User user = new User("Abdi Sharkur", "abdi1234.", Role.ADMIN);
-        // Boolean isCreated = userdao.createUser(user);  
-        // System.out.println("IS user created: " + isCreated);
-        User user = userdao.getUserById(4);
-        if (user != null){
-            System.out.println("Username: " + user.getUsername());
+        
 
-        }
-        // getUserByName()
-        User user1 = userdao.getUserByName("Abdi sharkur");
-        System.out.println(user1.getUsername());
-        // mvn javafx:run 
-
+    }
+    @Override 
+    public  void start(Stage stage){
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/view/DashboardNavigaion.fxml")
+        );
     }
     
     
