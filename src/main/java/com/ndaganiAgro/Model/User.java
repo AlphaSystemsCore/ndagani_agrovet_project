@@ -18,10 +18,10 @@ public class User {
     }
 
     // used during retriving uses data
-    public User(int user_id, String username, String password, Role role){
+    public User(int user_id, String username, String hashedPassword, Role role){
         this.user_id = user_id;
         this.username = username;
-        this.password = password;
+        this.password = hashedPassword;
         this.role = role;
     }
 

@@ -1,14 +1,19 @@
 package com.ndaganiAgro;
 
 import  com.ndaganiAgro.DAO.DBSetup;
-import com.ndaganiAgro.Utils.PasswordHandler;;
+import com.ndaganiAgro.Utils.PasswordHandler;
+import  com.ndaganiAgro.DAO.UserDao;
+import com.ndaganiAgro.Model.Role;
+import com.ndaganiAgro.Model.User;
+
 public class Main {
     public static void main(String [] args){
         System.out.println("Program started");
-        // DBSetup dbSetup = new DBSetup();
-        // dbSetup.createTables("src/main/resources/schema.sql");
-        System.out.println(PasswordHandler.hashPassword("thisismyfakepassword"));
-        System.out.println(PasswordHandler.checkPassword("thisismyfakepassword", "$2a$12$wxK1F7hF.jb1TcdwhH6oSOLL00MTjvEzefpauF2cfE0/x0KBqq/uO"));
+        UserDao userdao = new UserDao();
+        User user = new User("Bram Cohen", "bram1234.",Role.ADMIN );
+        System.out.println(userdao.createUser(user));
+
+        
 
     }
     

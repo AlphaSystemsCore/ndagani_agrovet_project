@@ -1,4 +1,11 @@
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/DAO/DBSetup.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/DAO/ProductDao.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/DAO/UserDao.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/DBConnection/DatabaseConnection.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Main.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Model/Product.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Model/Role.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Model/Sale.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Model/Sale_Item.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Model/User.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Utils/PasswordHandler.java
