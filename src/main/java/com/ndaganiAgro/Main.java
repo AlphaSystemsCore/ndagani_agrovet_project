@@ -15,13 +15,15 @@ public class Main {
         // User user = new User("Abdi Sharkur", "abdi1234.", Role.ADMIN);
         // Boolean isCreated = userdao.createUser(user);  
         // System.out.println("IS user created: " + isCreated);
-        User user = userdao.getUserById(1);
+        User user = userdao.getUserById(4);
         if (user != null){
             System.out.println("Username: " + user.getUsername());
-            
+
         }
-        
-        
+        // getUserByName()
+        User user1 = userdao.getUserByName("Abdi sharkur");
+        System.out.println(user1.getUsername());
+        // mvn javafx:run 
 
     }
     
