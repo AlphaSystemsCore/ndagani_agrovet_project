@@ -4,6 +4,7 @@ import  javafx.fxml.FXML;
 import  javafx.scene.control.*;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import  com.ndaganiAgro.Services.UserService;
 
 
 public class RegistrationController {
@@ -22,7 +23,9 @@ public class RegistrationController {
             Alert alert = new Alert(AlertType.WARNING);
             alert.setContentText("Please enter the username!");
             alert.showAndWait();
-
+        }else{
+            UserService userService = new UserService();
+            userService.registerUser(usernameText.getText(), passwordField.getText()); 
         }
     }
     
