@@ -14,7 +14,7 @@ public class Main extends Application {
     @Override 
     public  void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("/view/DashboardNavigation.fxml")
+            getClass().getResource("/view/RegisterForm.fxml")
         );
     Scene scene = new Scene(loader.load(), 600, 700);
     stage.setScene(scene);

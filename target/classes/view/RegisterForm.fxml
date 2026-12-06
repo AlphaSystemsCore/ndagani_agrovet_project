@@ -1,3 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<?import 
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.PasswordField?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
+        <top> 
+            <HBox>
+                <Label text="Registration Form" />
+
+            </HBox>
+        </top>
+
+        <center>
+            <VBox>
+                <GridPane>
+                    <Label text="username" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id= "usernameText" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="password" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <PasswordField fx:id="passwordField" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                </GridPane>
+                <HBox>
+                    <Button text="cancel" fx:id="cancelBtn"/>
+                    <Button text="register" fx:id="regiterBtn"/>
+                </HBox>
+            </VBox>
+        </center>
