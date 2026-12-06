@@ -1,5 +1,7 @@
 package com.ndaganiAgro;
 
+import javax.sound.midi.SysexMessage;
+
 import  com.ndaganiAgro.DAO.DBSetup;
 import com.ndaganiAgro.Utils.PasswordHandler;
 import  com.ndaganiAgro.DAO.UserDao;
@@ -10,9 +12,14 @@ public class Main {
     public static void main(String [] args){
         System.out.println("Program started");
         UserDao userdao = new UserDao();
-        User user = new User("Abdi Sharkur", "abdi1234.", Role.ADMIN);
-        Boolean isCreated = userdao.createUser(user);  
-        System.out.println("IS user created: " + isCreated)    ;
+        // User user = new User("Abdi Sharkur", "abdi1234.", Role.ADMIN);
+        // Boolean isCreated = userdao.createUser(user);  
+        // System.out.println("IS user created: " + isCreated);
+        User user = userdao.getUserById(1);
+        if (user != null){
+            System.out.println("Username: " + user.getUsername());
+            
+        }
         
         
 
