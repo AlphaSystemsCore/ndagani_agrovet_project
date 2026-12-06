@@ -105,6 +105,21 @@ public class UserDao {
     }
 
 
-    public void deleteUser(){}
+    public boolean deleteUser(int userId){
+        String sql = "DELETE FROM users WHERE user_id = ?";
+        try(Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)){
+                pstmt.setInt(1, userId);
+                
+                int affectedRow = pstmt.executeUpdate();
+                if (affectedRow > 1){
+                    return  true;
+                }
+        }catch ( SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return  false;
+
+    }
     public  void updateUser(){}
 }
