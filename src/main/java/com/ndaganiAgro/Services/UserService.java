@@ -16,8 +16,6 @@ public class UserService {
             UserDao userdao = new UserDao();
             return userdao.createUser(user);
             }
-        
-
     }
 
 }
