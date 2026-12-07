@@ -27,15 +27,20 @@ public class RegistrationController {
             alert.showAndWait();
         }else{
             UserService userService = new UserService();
-            try{
-                userService.registerUser(usernameText.getText(), passwordField.getText()); 
+         
+                Boolean isCreated = userService.registerUser(usernameText.getText(), passwordField.getText());
+                if (isCreated){
+                    Alert alert = new Alert(AlertType.INFORMATION);
+                    alert.setContentText("User Registered successfully");
+                }else{
+                    Alert alert = new Alert(AlertType.WARNING);
+                    alert.setContentText("user already exist!");
+                    alert.showAndWait();
 
-            }catch (SQLException e){
-                // user Already Exists 
-                // Warning
-                Alert alert = new Alert(AlertType.WARNING);
-                alert.setContentText("user already exist");
-            }
+                }
+
+            
+            
             
         }
     }

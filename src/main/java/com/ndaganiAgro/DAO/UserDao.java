@@ -11,7 +11,7 @@ import com.ndaganiAgro.Model.Role;
 
 public class UserDao {
     // create user
-    public  boolean createUser(User user) throws SQLException{
+    public  boolean createUser(User user) {
 
         String sql = "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?);";
 
@@ -25,7 +25,6 @@ public class UserDao {
                 return  rowUpdate > 0;
         // to implemte the body
     }catch (SQLException e){
-        System.out.println(e.getMessage());
         return  false;
     }
 
