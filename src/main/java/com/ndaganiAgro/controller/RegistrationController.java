@@ -2,8 +2,10 @@ package com.ndaganiAgro.controller;
 
 import  javafx.fxml.FXML;
 import  javafx.scene.control.*;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import  java.sql.SQLException;
+
+
 import  com.ndaganiAgro.Services.UserService;
 
 
@@ -25,7 +27,16 @@ public class RegistrationController {
             alert.showAndWait();
         }else{
             UserService userService = new UserService();
-            userService.registerUser(usernameText.getText(), passwordField.getText()); 
+            try{
+                userService.registerUser(usernameText.getText(), passwordField.getText()); 
+
+            }catch (SQLException e){
+                // user Already Exists 
+                // Warning
+                Alert alert = new Alert(AlertType.WARNING);
+                alert.setContentText("user already exist");
+            }
+            
         }
     }
     
