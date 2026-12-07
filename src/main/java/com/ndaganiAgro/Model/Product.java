@@ -58,4 +58,7 @@ public class Product {
     public int getReorderLevel(){
         return  this.reorderLevel;
     }
+    public int getProductId(){
+        return  this.productId;
+    }
 }
