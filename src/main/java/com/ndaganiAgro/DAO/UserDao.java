@@ -4,93 +4,144 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.ndaganiAgro.DBConnection.DatabaseConnection;
-import com.ndaganiAgro.Model.Sale;
-import com.ndaganiAgro.Model.SaleItem;
+import com.ndaganiAgro.Model.Role;
+import com.ndaganiAgro.Model.User;
 
-public class SaleDao {
+public class UserDao {
 
-    public boolean createSale(Sale sale, List<SaleItem> items) {
-        String createSaleSql = "INSERT INTO sale (user_id, sale_time, payment_method, mpesa_code, total) VALUES (?, ?, ?, ?, ?)";
-        String createSaleItemSql = "INSERT INTO sale_item (sale_id, product_id, quantity, line_total) VALUES (?, ?, ?, ?)";
-        String updateStockSql = "UPDATE products SET stock = stock - ? WHERE product_id = ? AND stock >= ?";
+    public boolean createUser(User user) {
+        String sql = "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)";
 
-        Connection conn = null;
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-        try {
-            conn = DatabaseConnection.getConnection();
-            conn.setAutoCommit(false);
+            stmt.setString(1, user.getUsername());
+            stmt.setString(2, user.getHashedPassword());
+            stmt.setString(3, user.getRole().name());
 
-            int saleId = -1;
-
-            try (PreparedStatement saleStmt = conn.prepareStatement(createSaleSql, Statement.RETURN_GENERATED_KEYS)) {
-                saleStmt.setInt(1, sale.getuserId());
-                saleStmt.setTimestamp(2, Timestamp.valueOf(sale.getSaleTime()));
-                saleStmt.setString(3, sale.getPaymentMethod());
-                saleStmt.setString(4, sale.getMpesaCode());
-                saleStmt.setDouble(5, sale.getTotal());
-                saleStmt.executeUpdate();
-
-                try (ResultSet rs = saleStmt.getGeneratedKeys()) {
-                    if (rs.next()) {
-                        saleId = rs.getInt(1);
-                    }
-                }
-            }
-
-            if (saleId == -1) {
-                conn.rollback();
-                return false;
-            }
-
-            try (PreparedStatement itemStmt = conn.prepareStatement(createSaleItemSql);
-                 PreparedStatement stockStmt = conn.prepareStatement(updateStockSql)) {
-
-                for (SaleItem item : items) {
-                    stockStmt.setInt(1, item.getQuantity());
-                    stockStmt.setInt(2, item.getProductId());
-                    stockStmt.setInt(3, item.getQuantity());
-
-                    if (stockStmt.executeUpdate() == 0) {
-                        conn.rollback();
-                        return false;
-                    }
-
-                    itemStmt.setInt(1, saleId);
-                    itemStmt.setInt(2, item.getProductId());
-                    itemStmt.setInt(3, item.getQuantity());
-                    itemStmt.setBigDecimal(4, item.getLineTotal());
-                    itemStmt.executeUpdate();
-                }
-            }
-
-            conn.commit();
-            return true;
-
+            return stmt.executeUpdate() == 1;
         } catch (SQLException e) {
-            if (conn != null) {
-                try {
-                    conn.rollback();
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                }
-            }
             e.printStackTrace();
             return false;
+        }
+    }
 
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(true);
-                    conn.close();
-                } catch (SQLException e) {
-                    e.printStackTrace();
+    public User getUserById(int userId) {
+        String sql = "SELECT user_id, username, password_hash, role FROM users WHERE user_id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
                 }
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
+        return null;
+    }
+
+    public User getUserByUsername(String username) {
+        String sql = "SELECT user_id, username, password_hash, role FROM users WHERE username = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, username);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public List<User> getAllUsers() {
+        String sql = "SELECT user_id, username, password_hash, role FROM users ORDER BY username";
+        List<User> users = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                users.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
+
+    public boolean updateUser(User user) {
+        String sql = "UPDATE users SET username = ?, role = ? WHERE user_id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, user.getUsername());
+            stmt.setString(2, user.getRole().name());
+            stmt.setInt(3, user.getUserId());
+
+            return stmt.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean resetUserPassword(int userId, String newHashedPassword) {
+        String sql = "UPDATE users SET password_hash = ? WHERE user_id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, newHashedPassword);
+            stmt.setInt(2, userId);
+
+            return stmt.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean deleteUser(int userId) {
+        String sql = "DELETE FROM users WHERE user_id = ?";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+
+            return stmt.executeUpdate() == 1;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private User mapRow(ResultSet rs) throws SQLException {
+        String roleStr = rs.getString("role");
+        Role role = (roleStr != null) ? Role.valueOf(roleStr.trim().toUpperCase()) : null;
+
+        return new User(
+                rs.getInt("user_id"),
+                rs.getString("username"),
+                rs.getString("password_hash"),
+                role
+        );
     }
 }

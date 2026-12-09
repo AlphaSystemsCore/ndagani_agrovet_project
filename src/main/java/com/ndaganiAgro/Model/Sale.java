@@ -55,20 +55,20 @@ public void setTotal(BigDecimal total){
 public int getSaleId(){
    return this.saleId;
 }
-public int getuserId(){
+public int getUserId(){
     return this.userId;
 }
-public LocalDateTime getsaleTime(){
+public LocalDateTime getSaleTime(){
     return this.saleTime;
 }
 
-public String getpaymentmethod(){
+public String getPaymentMethod(){
     return this.paymentMethod;
 }
-public String getmpesaCode(){
+public String getMpesaCode(){
     return this.mpesaCode;
 }
-public BigDecimal gettotalD(){
+public BigDecimal getTotal(){
     return this.total;
 }
 
