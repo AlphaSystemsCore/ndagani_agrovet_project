@@ -15,6 +15,9 @@ public class UserService {
         }else{
             
                 User user = new User(name, password, Role.CASHIER);
+                if(user == null){
+                    throw new IllegalArgumentException("Username or password is invalid");
+                }
                 UserDao userdao = new UserDao();
                     return userdao.createUser(user);
 
@@ -26,17 +29,14 @@ public class UserService {
         if(username.isBlank() || password.isBlank() || role.name().isBlank()){
             throw new IllegalArgumentException("User fields can not be empty");
         }else{
-            try{
-                 UserDao userDao = new UserDao();
+          
+                UserDao userDao = new UserDao();
                 User user = userDao.getUserByUsername(username);
                 if (PasswordHandler.checkPassword(password, user.getHashedPassword())){
                     return user.getUserId();
 
                 }
            
-            }catch (RuntimeException e){
-                
-            }
             return  0;
         }
     }
