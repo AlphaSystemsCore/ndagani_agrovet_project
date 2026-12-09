@@ -8,47 +8,47 @@ public class Sale {
    private LocalDateTime saleTime;
    private String paymentMethod;
    private String mpesaCode;
-   private BigDecimal totalDecimal;
+   private BigDecimal total;
    
-   public Sale(int userId, LocalDateTime saleTime, String paymentMethod, String mpesaCode, BigDecimal totalDecimal){
+   public Sale(int userId, LocalDateTime saleTime, String paymentMethod, String mpesaCode, BigDecimal total){
     this.userId = userId;
     this.saleTime = saleTime;
     this.paymentMethod = paymentMethod;
     this.mpesaCode = mpesaCode;
-    this.totalDecimal = totalDecimal;
+    this.total = total;
 
   }
-   public Sale(int saleId, int userId, LocalDateTime saleTime, String paymentMethod, String mpesaCode, BigDecimal totalDecimal){
+   public Sale(int saleId, int userId, LocalDateTime saleTime, String paymentMethod, String mpesaCode, BigDecimal total){
     this.saleId = saleId;
     this.userId = userId;
     this.saleTime = saleTime;
     this.paymentMethod = paymentMethod;
     this.mpesaCode = mpesaCode;
-    this.totalDecimal = totalDecimal;
+    this.total = total;
 
 }
-public void setsaleId(int saleId){
+public void setSaleId(int saleId){
     this.saleId = saleId;
 
 
 }
-public void setuserId(int userId){
+public void setUserId(int userId){
     this.userId = userId;
 
 }
-public void  setsaleTime(LocalDateTime saleTime){
+public void  setSaleTime(LocalDateTime saleTime){
     this.saleTime = saleTime;
 }
-public void setpaymentMethod(String paymentMethod){
+public void setPaymentMethod(String paymentMethod){
     this.paymentMethod = paymentMethod;
     
 }
-public void setmpesaCode(String mpesaCode){
+public void setMpesaCode(String mpesaCode){
     this.mpesaCode = mpesaCode;
 }
 
-public void settotalDcimal(BigDecimal totalDecimal){
-    this.totalDecimal = totalDecimal;
+public void setTotal(BigDecimal total){
+    this.total = total;
 }
 
 
@@ -68,8 +68,8 @@ public String getpaymentmethod(){
 public String getmpesaCode(){
     return this.mpesaCode;
 }
-public BigDecimal gettotalDecimal(){
-    return this.totalDecimal;
+public BigDecimal gettotalD(){
+    return this.total;
 }
 
 

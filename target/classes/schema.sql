@@ -21,7 +21,7 @@ CREATE TABLE  IF NOT EXISTS sales (
     sale_time DATETIME NOT NULL,
     payment_method ENUM('CASH', 'MPESA') NOT NULL,
     mpesa_code VARCHAR(10),
-    total DECIMAL(10, 2),
+    total DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY(user_id)  REFERENCES users(user_id)
 );
 
