@@ -34,7 +34,7 @@ public class RegistrationController {
                     alert.setContentText("User Registered successfully");
                 }else{
                     Alert alert = new Alert(AlertType.WARNING);
-                    alert.setContentText("user already exist!");
+                    alert.setContentText("User already exist!");
                     alert.showAndWait();
 
                 }
