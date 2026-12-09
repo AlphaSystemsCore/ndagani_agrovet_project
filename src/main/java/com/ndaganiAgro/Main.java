@@ -9,12 +9,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 
-public class Main extends Application {
+public class Main extends  Application{
    
     @Override 
     public  void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("/view/RegisterForm.fxml")
+            getClass().getResource("/view/LoginForm.fxml")
         );
     Scene scene = new Scene(loader.load(), 600, 700);
     stage.setScene(scene);
@@ -27,5 +27,6 @@ public class Main extends Application {
         launch(args);
     
     }
+  
 }
 

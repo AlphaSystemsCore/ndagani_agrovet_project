@@ -14,7 +14,7 @@ import com.ndaganiAgro.Model.SaleItem;
 
 public class SaleDao {
 
-    public boolean createSale(Sale sale, List<SaleItem> items) {
+    public boolean saveSale(Sale sale, List<SaleItem> items) {
         String createSaleSql = "INSERT INTO sale (user_id, sale_time, payment_method, mpesa_code, total) VALUES (?, ?, ?, ?, ?)";
         String createSaleItemSql = "INSERT INTO sale_item (sale_id, product_id, quantity, line_total) VALUES (?, ?, ?, ?)";
         String updateStockSql = "UPDATE products SET stock = stock - ? WHERE product_id = ? AND stock >= ?";
