@@ -1,5 +1,5 @@
 package com.ndaganiAgro.Model;
 
-public class Sale_Item{
+public class SaleItem{
     
 }
