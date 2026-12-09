@@ -63,7 +63,7 @@ public class UserDao {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("An erro occured: " + e.getMessage());
         }
         return null;
     }

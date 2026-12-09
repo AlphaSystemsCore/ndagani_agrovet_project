@@ -6,6 +6,7 @@ import com.ndaganiAgro.Model.User;
 import java.sql.SQLException;
 
 import com.ndaganiAgro.DAO.UserDao;
+import com.ndaganiAgro.Utils.PasswordHandler;
 
 public class UserService {
     public boolean registerUser(String name, String password){
@@ -19,6 +20,25 @@ public class UserService {
 
          
             }
+    }
+
+    public int loginUser(String username, String password, Role role){
+        if(username.isBlank() || password.isBlank() || role.name().isBlank()){
+            throw new IllegalArgumentException("User fields can not be empty");
+        }else{
+            try{
+                 UserDao userDao = new UserDao();
+                User user = userDao.getUserByUsername(username);
+                if (PasswordHandler.checkPassword(password, user.getHashedPassword())){
+                    return user.getUserId();
+
+                }
+           
+            }catch (RuntimeException e){
+                
+            }
+            return  0;
+        }
     }
 
 }
