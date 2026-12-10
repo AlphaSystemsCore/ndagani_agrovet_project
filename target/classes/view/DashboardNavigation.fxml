@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ndaganiAgro.view.DashboardNavigationController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <top><HBox alignment="CENTER">
+        <Label fx:id="welcomeLabel" style="-fx-font-size:16px;-fx-font-weight:bold;"/>
+    </HBox></top>
+    <center>
+        <VBox alignment="CENTER" spacing="12">
+            <Button fx:id="sellBtn"       text="Sell (POS)"       onAction="#openSell"/>
+            <Button fx:id="viewStockBtn"  text="View Stock"       onAction="#openStock"/>
+            <Button fx:id="syncBtn"       text="Sync with Head Office" onAction="#openSync"/>
+            <Button fx:id="backOfficeBtn" text="Open Back Office" onAction="#openBackOffice"/>
+            <Button fx:id="profileBtn"    text="Profile"          onAction="#openProfile"/>
+        </VBox>
+    </center>
+</BorderPane>

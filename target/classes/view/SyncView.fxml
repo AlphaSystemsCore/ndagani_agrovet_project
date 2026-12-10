@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ndaganiAgro.view.SyncController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <Label text="Sync with Head Office" style="-fx-font-size:16px;-fx-font-weight:bold;"/>
+            <Button text="Sync Now" onAction="#onSync"/>
+            <ProgressIndicator fx:id="progress"/>
+            <Label fx:id="statusLabel"/>
+        </VBox>
+    </center>
+</BorderPane>

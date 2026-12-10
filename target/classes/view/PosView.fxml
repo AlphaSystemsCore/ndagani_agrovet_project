@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ndaganiAgro.view.PosController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <top><HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Search:"/>
+        <TextField fx:id="searchField" promptText="Product name..."/>
+        <Button text="Search" onAction="#onSearch"/>
+        <Label text="Qty:"/>
+        <TextField fx:id="quantityField" text="1" prefWidth="70"/>
+        <Button fx:id="addBtn" text="Add to Cart" onAction="#onAddToCart"/>
+        <ProgressIndicator fx:id="progress" prefWidth="30" prefHeight="30"/>
+    </HBox></top>
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <TableView fx:id="productsTable">
+                <columns>
+                    <TableColumn fx:id="colName"     text="Name"     prefWidth="180"/>
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="120"/>
+                    <TableColumn fx:id="colPrice"    text="Price"    prefWidth="90"/>
+                    <TableColumn fx:id="colStock"    text="Stock"    prefWidth="70"/>
+                </columns>
+            </TableView>
+            <TableView fx:id="cartTable">
+                <columns>
+                    <TableColumn fx:id="colCartName"  text="Product"  prefWidth="180"/>
+                    <TableColumn fx:id="colCartQty"   text="Qty"      prefWidth="60"/>
+                    <TableColumn fx:id="colCartPrice" text="Unit"     prefWidth="90"/>
+                    <TableColumn fx:id="colCartLine"  text="Line"     prefWidth="90"/>
+                </columns>
+            </TableView>
+        </SplitPane>
+    </center>
+    <bottom><HBox spacing="10" alignment="CENTER_RIGHT">
+        <Label fx:id="totalLabel" text="KES 0.00" style="-fx-font-size:16px;-fx-font-weight:bold;"/>
+        <Button fx:id="clearBtn" text="Clear Cart" onAction="#onClearCart"/>
+        <Button fx:id="checkoutBtn" text="Checkout" onAction="#onCheckout"/>
+    </HBox></bottom>
+</BorderPane>
