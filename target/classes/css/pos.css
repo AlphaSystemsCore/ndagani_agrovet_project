@@ -3,3 +3,17 @@
     -fx-border-width: 2;
     -fx-border-radius: 3;
 }
+.text-field.invalid {
+    -fx-border-color: red;
+    -fx-border-width: 2;
+    -fx-border-radius: 3;
+}
+
+/* StockView status column */
+.table-cell.low-stock {
+    -fx-text-fill: red;
+    -fx-font-weight: bold;
+}
+.table-cell.ok-stock {
+    -fx-text-fill: green;
+}

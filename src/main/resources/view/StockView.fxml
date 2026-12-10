@@ -6,6 +6,7 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.ndaganiAgro.view.StockController"
+            stylesheets="@../css/pos.css"
             prefWidth="900" prefHeight="550">
 
     <!-- TOP: title + refresh -->

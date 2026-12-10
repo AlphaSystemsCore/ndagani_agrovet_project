@@ -2,16 +2,35 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.ndaganiAgro.view.SyncController">
-    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            fx:controller="com.ndaganiAgro.view.SyncController"
+            prefWidth="900" prefHeight="550">
+
     <center>
         <VBox alignment="CENTER" spacing="15">
-            <Label text="Sync with Head Office" style="-fx-font-size:16px;-fx-font-weight:bold;"/>
-            <Button text="Sync Now" onAction="#onSync"/>
-            <ProgressIndicator fx:id="progress"/>
-            <Label fx:id="statusLabel"/>
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+            <Label text="Sync with Head Office"
+                   style="-fx-font-size:18px;-fx-font-weight:bold;"/>
+
+            <Label text="This will:"/>
+
+            <VBox spacing="4">
+                <Label text="  • Download latest price updates from the head office"/>
+                <Label text="  • Apply the new prices to the product catalogue"/>
+                <Label text="  • Submit today's sales total to the head office"/>
+            </VBox>
+
+            <Button text="Sync Now" onAction="#onSync"
+                    style="-fx-font-size:14px; -fx-padding:10 30 10 30;"/>
+
+            <ProgressIndicator fx:id="progress" prefWidth="40" prefHeight="40"/>
+
+            <Label fx:id="statusLabel" style="-fx-padding:10;"/>
+
+            <Label fx:id="lastSyncLabel" style="-fx-text-fill:#666;"/>
         </VBox>
     </center>
 </BorderPane>
