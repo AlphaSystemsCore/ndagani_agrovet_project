@@ -15,10 +15,11 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-// TASK 2(b): the SHELL. Only the CENTER swaps; menus show/hide per role.
 public class DashboardNavigationController {
 
     @FXML private Label welcomeLabel, statusLabel, clockLabel;
@@ -32,7 +33,6 @@ public class DashboardNavigationController {
         welcomeLabel.setText("Welcome " + user.getUsername() + " (" + user.getRole() + ")");
         statusLabel.setText("Logged in as " + user.getUsername());
 
-        // TASK 2(b): role-based menu visibility
         Role r = user.getRole();
         show(sellBtn,       true);
         show(stockBtn,      r == Role.SUPERVISOR || r == Role.ADMIN);
@@ -41,51 +41,74 @@ public class DashboardNavigationController {
         show(profileBtn,    true);
 
         startClock();
-        showSell();   // default landing screen
+        System.out.println("[Shell] contentArea = " + contentArea);
+        System.out.println("[Shell] loading default screen (PosView)");
+        showSell();
     }
 
     private void show(Button b, boolean v) { b.setVisible(v); b.setManaged(v); }
 
-    // ---------- status bar helpers ----------
-
-    /** Lets any center-page controller say what's happening (e.g. "Sale saved"). */
     public void setStatus(String msg) { statusLabel.setText(msg); }
 
     private void startClock() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("HH:mm:ss");
-        Timeline t = new Timeline(new KeyFrame(Duration.seconds(1), e ->
-                clockLabel.setText(LocalTime.now().format(fmt))));
+        Timeline t = new Timeline(new KeyFrame(Duration.seconds(1),
+                e -> clockLabel.setText(LocalTime.now().format(fmt))));
         t.setCycleCount(Timeline.INDEFINITE);
         t.play();
     }
 
-    // ---------- center swap ----------
-
     private void swap(String fxmlPath, String statusMsg) {
+        System.out.println("[Shell] swap() -> " + fxmlPath);
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            Parent view = loader.load();
-            Object controller = loader.getController();
+            java.net.URL url = getClass().getResource(fxmlPath);
+            System.out.println("[Shell]   resolved URL = " + url);
+            if (url == null) {
+                showErrorInCenter("FXML not found on classpath: " + fxmlPath);
+                return;
+            }
 
-            // Pass current user AND this shell (so pages can update the status bar)
+            FXMLLoader loader = new FXMLLoader(url);
+            Parent view = loader.load();
+            System.out.println("[Shell]   loaded view: " + view);
+
+            Object controller = loader.getController();
+            System.out.println("[Shell]   controller: " + controller);
+
             if (controller instanceof UserAware) {
                 ((UserAware) controller).setCurrentUser(currentUser);
+                System.out.println("[Shell]   setCurrentUser called");
             }
             if (controller instanceof ShellAware) {
                 ((ShellAware) controller).setShell(this);
+                System.out.println("[Shell]   setShell called");
             }
 
             contentArea.getChildren().setAll(view);
+            System.out.println("[Shell]   center swapped, children=" + contentArea.getChildren().size());
             statusLabel.setText(statusMsg);
-        } catch (Exception e) {
-            Alert a = new Alert(Alert.AlertType.ERROR);
-            a.setHeaderText("Navigation error");
-            a.setContentText(fxmlPath + "\n" + e.getMessage());
-            a.showAndWait();
+
+        } catch (Throwable e) {
+            System.out.println("[Shell]   SWAP FAILED: " + e);
+            e.printStackTrace();
+            showErrorInCenter("Failed to load " + fxmlPath + "\n\n" + shortTrace(e));
         }
     }
 
-    // ---------- menu handlers ----------
+    private void showErrorInCenter(String message) {
+        Label l = new Label(message);
+        l.setWrapText(true);
+        l.setStyle("-fx-text-fill:red; -fx-font-family:monospace; -fx-padding:20;");
+        contentArea.getChildren().setAll(l);
+        statusLabel.setText("Navigation error");
+    }
+
+    private String shortTrace(Throwable e) {
+        StringWriter sw = new StringWriter();
+        e.printStackTrace(new PrintWriter(sw));
+        String s = sw.toString();
+        return s.length() > 800 ? s.substring(0, 800) + "..." : s;
+    }
 
     @FXML private void showSell()   { swap("/view/PosView.fxml",    "Point of Sale"); }
     @FXML private void showStock()  { swap("/view/StockView.fxml",  "Stock Levels"); }
@@ -94,7 +117,6 @@ public class DashboardNavigationController {
 
     @FXML
     private void openBackOffice() {
-        // TASK 5: Swing app launched from the JavaFX shell (Admin only)
         javax.swing.SwingUtilities.invokeLater(
                 () -> new com.ndaganiAgro.backoffice.BackOfficeApp().setVisible(true));
         statusLabel.setText("Back Office opened");

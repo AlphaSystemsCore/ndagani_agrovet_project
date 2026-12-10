@@ -5,7 +5,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.ndaganiAgro.view.DashboardNavigationController">
+            fx:controller="com.ndaganiAgro.view.DashboardNavigationController"
+            prefWidth="1100" prefHeight="700">
 
     <!-- TOP: header bar -->
     <top>
@@ -31,9 +32,12 @@
         </VBox>
     </left>
 
-    <!-- CENTER: only this swaps -->
+    <!-- CENTER: only this swaps; must grow in both directions -->
     <center>
-        <StackPane fx:id="contentArea" style="-fx-background-color:#f5f5f5; -fx-padding:10;"/>
+        <StackPane fx:id="contentArea"
+                   prefWidth="900" prefHeight="600"
+                   minWidth="400" minHeight="300"
+                   style="-fx-background-color:#f5f5f5; -fx-padding:10;"/>
     </center>
 
     <!-- BOTTOM: status bar -->

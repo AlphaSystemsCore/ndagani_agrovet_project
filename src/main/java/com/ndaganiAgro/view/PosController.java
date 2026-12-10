@@ -73,7 +73,6 @@ public class PosController implements UserAware, ShellAware {
 
         progress.setVisible(false);
         loadAllProducts();
-        System.out.println("[PosController] loadAllProducts() triggered");
     }
 
     private void validateQuantityCss() {
@@ -215,10 +214,14 @@ public class PosController implements UserAware, ShellAware {
 
     // ---------- helpers ----------
 
+    /** Starts the Task; hides the spinner when it finishes (any reason). */
     private void runWithSpinner(Task<?> t) {
         progress.setVisible(true);
-        t.setOnSucceeded(e -> progress.setVisible(false));
-        t.setOnFailed(e -> progress.setVisible(false));
+        // DO NOT setOnSucceeded/setOnFailed here — the caller already set them.
+        // Observing runningProperty() is safe: multiple listeners are allowed.
+        t.runningProperty().addListener((obs, was, isRunning) -> {
+            if (!isRunning) progress.setVisible(false);
+        });
         new Thread(t, "pos-task").start();
     }
 
