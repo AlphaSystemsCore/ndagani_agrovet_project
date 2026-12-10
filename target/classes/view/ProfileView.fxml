@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Arc?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           alignment="CENTER">
+
+    <!-- Circular avatar background -->
+    <Circle radius="60" fill="#E0E0E0" stroke="#BDBDBD" strokeWidth="2"/>
+
+    <!-- Human silhouette (Head + Shoulders) -->
+    <VBox alignment="CENTER" spacing="4">
+        <!-- Head -->
+        <Circle radius="20" fill="#757575"/>
+        <!-- Shoulders -->
+        <Arc radiusX="36" radiusY="24" startAngle="0" length="180" type="ROUND" fill="#757575"/>
+    </VBox>
+
+</StackPane>
