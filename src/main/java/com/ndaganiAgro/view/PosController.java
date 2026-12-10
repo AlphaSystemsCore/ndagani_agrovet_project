@@ -40,26 +40,22 @@ public class PosController implements UserAware, ShellAware {
     // ---------- shell wiring ----------
 
     @Override
-    public void setCurrentUser(User user) {
-        this.currentUser = user;
-    }
+    public void setCurrentUser(User user) { this.currentUser = user; }
 
     @Override
-    public void setShell(DashboardNavigationController shell) {
-        this.shell = shell;
-    }
+    public void setShell(DashboardNavigationController shell) { this.shell = shell; }
 
     // ---------- lifecycle ----------
 
     @FXML
     public void initialize() {
-        // Table column bindings (search results)
+        System.out.println("[PosController] initialize() called");
+
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
 
-        // Table column bindings (cart)
         colCartName.setCellValueFactory(new PropertyValueFactory<>("productName"));
         colCartQty.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         colCartPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
@@ -70,43 +66,42 @@ public class PosController implements UserAware, ShellAware {
         searchField.textProperty().bindBidirectional(vm.searchText);
         quantityField.textProperty().bindBidirectional(vm.quantityText);
 
-        // TASK 3(b): total label bound to cart; checkout disabled while cart empty
         totalLabel.textProperty().bind(vm.total.asString("KES %.2f"));
         checkoutBtn.disableProperty().bind(vm.cartEmpty);
 
-        // TASK 3(b): red border while quantity is invalid
         quantityField.textProperty().addListener((o, ov, nv) -> validateQuantityCss());
 
         progress.setVisible(false);
         loadAllProducts();
+        System.out.println("[PosController] loadAllProducts() triggered");
     }
-
-    // ---------- validation ----------
 
     private void validateQuantityCss() {
         String txt = quantityField.getText();
         boolean bad;
-        try {
-            bad = Integer.parseInt(txt) <= 0;
-        } catch (Exception e) {
-            bad = true;
-        }
+        try { bad = Integer.parseInt(txt) <= 0; } catch (Exception e) { bad = true; }
         quantityField.getStyleClass().removeAll("invalid");
         if (bad) quantityField.getStyleClass().add("invalid");
     }
 
-    // ---------- background loading (Task + ProgressIndicator) ----------
+    // ---------- background loading ----------
 
-    // TASK 3(c): load products in a Task
     private void loadAllProducts() {
         Task<List<Product>> task = new Task<>() {
-            @Override
-            protected List<Product> call() {
-                return productDao.findAll();
-            }
+            @Override protected List<Product> call() { return productDao.findAll(); }
         };
-        task.setOnSucceeded(e -> vm.searchResults.setAll(task.getValue()));
-        task.setOnFailed(e -> showError(task.getException()));
+        task.setOnSucceeded(e -> {
+            List<Product> rows = task.getValue();
+            vm.searchResults.setAll(rows);
+            if (shell != null) shell.setStatus("Loaded " + rows.size() + " products");
+            System.out.println("[PosController] loaded " + rows.size() + " products");
+        });
+        task.setOnFailed(e -> {
+            Throwable ex = task.getException();
+            if (shell != null) shell.setStatus("Load FAILED: " + (ex == null ? "?" : ex.getMessage()));
+            if (ex != null) ex.printStackTrace();
+            showError(ex);
+        });
         runWithSpinner(task);
     }
 
@@ -114,13 +109,21 @@ public class PosController implements UserAware, ShellAware {
     private void onSearch() {
         String q = vm.searchText.get();
         Task<List<Product>> task = new Task<>() {
-            @Override
-            protected List<Product> call() {
+            @Override protected List<Product> call() {
                 return (q == null || q.isBlank()) ? productDao.findAll() : productDao.search(q);
             }
         };
-        task.setOnSucceeded(e -> vm.searchResults.setAll(task.getValue()));
-        task.setOnFailed(e -> showError(task.getException()));
+        task.setOnSucceeded(e -> {
+            List<Product> rows = task.getValue();
+            vm.searchResults.setAll(rows);
+            if (shell != null) shell.setStatus("Search returned " + rows.size() + " products");
+        });
+        task.setOnFailed(e -> {
+            Throwable ex = task.getException();
+            if (shell != null) shell.setStatus("Search FAILED: " + (ex == null ? "?" : ex.getMessage()));
+            if (ex != null) ex.printStackTrace();
+            showError(ex);
+        });
         runWithSpinner(task);
     }
 
@@ -130,47 +133,27 @@ public class PosController implements UserAware, ShellAware {
     private void onAddToCart() {
         Product p = productsTable.getSelectionModel().getSelectedItem();
         int qty;
-        try {
-            qty = Integer.parseInt(quantityField.getText());
-        } catch (Exception e) {
-            qty = -1;
-        }
+        try { qty = Integer.parseInt(quantityField.getText()); } catch (Exception e) { qty = -1; }
         String err = vm.addToCart(p, qty);
         if (err != null) showError(new RuntimeException(err));
     }
 
-    @FXML
-    private void onClearCart() {
-        vm.clearCart();
-    }
+    @FXML private void onClearCart() { vm.clearCart(); }
 
-    // ---------- checkout (Task 3c + Task 4 payment) ----------
+    // ---------- checkout ----------
 
     @FXML
     private void onCheckout() {
-        if (currentUser == null) {
-            showError(new RuntimeException("No logged-in user"));
-            return;
-        }
-        if (vm.cart.isEmpty()) {
-            showError(new RuntimeException("Cart is empty"));
-            return;
-        }
+        if (currentUser == null) { showError(new RuntimeException("No logged-in user")); return; }
+        if (vm.cart.isEmpty())   { showError(new RuntimeException("Cart is empty")); return; }
 
-        // TASK 4: pick payment method (CashPayment / MpesaPayment via Payment ref)
         Payment payment = askPaymentMethod(vm.total.get());
         if (payment == null) return;
 
         Receipt receipt;
-        try {
-            receipt = payment.process(vm.total.get());
-        } catch (Exception ex) {
-            showError(ex);
-            return;
-        }
+        try { receipt = payment.process(vm.total.get()); }
+        catch (Exception ex) { showError(ex); return; }
 
-        // Defensive snapshot: the save Task runs on a background thread,
-        // so we copy the cart before handing it over (avoids ConcurrentModificationException).
         List<SaleItem> cartSnapshot = new ArrayList<>(vm.cart);
         Sale sale = new Sale(
                 0,
@@ -182,34 +165,29 @@ public class PosController implements UserAware, ShellAware {
                 cartSnapshot
         );
 
-        // TASK 3(c): saveSale runs in a Task (transactional DAO does commit/rollback)
         Task<Integer> task = new Task<>() {
-            @Override
-            protected Integer call() {
-                return saleDao.saveSale(sale);
-            }
+            @Override protected Integer call() { return saleDao.saveSale(sale); }
         };
         task.setOnSucceeded(e -> {
             int receiptNo = task.getValue();
-            if (shell != null) {
-                shell.setStatus("Sale saved (receipt #" + receiptNo + ")");
-            }
+            if (shell != null) shell.setStatus("Sale saved (receipt #" + receiptNo + ")");
             Alert a = new Alert(Alert.AlertType.INFORMATION);
             a.setHeaderText("Sale complete (receipt #" + receiptNo + ")");
-            a.setContentText(
-                    "Method: " + receipt.getMethod()
+            a.setContentText("Method: " + receipt.getMethod()
                     + "\nPaid: KES " + receipt.getAmountPaid()
-                    + "\nChange: KES " + receipt.getChangeGiven()
-            );
+                    + "\nChange: KES " + receipt.getChangeGiven());
             a.showAndWait();
             vm.clearCart();
-            loadAllProducts();          // refresh stock numbers
+            loadAllProducts();
         });
-        task.setOnFailed(e -> showError(task.getException()));
+        task.setOnFailed(e -> {
+            Throwable ex = task.getException();
+            if (shell != null) shell.setStatus("Checkout FAILED: " + (ex == null ? "?" : ex.getMessage()));
+            if (ex != null) ex.printStackTrace();
+            showError(ex);
+        });
         runWithSpinner(task);
     }
-
-    // ---------- payment dialogs ----------
 
     private Payment askPaymentMethod(double total) {
         ChoiceDialog<String> d = new ChoiceDialog<>("CASH", "CASH", "MPESA");
@@ -223,23 +201,15 @@ public class PosController implements UserAware, ShellAware {
             t.setHeaderText("Cash tendered:");
             String cash = t.showAndWait().orElse(null);
             if (cash == null) return null;
-            try {
-                return new CashPayment(Double.parseDouble(cash));
-            } catch (Exception ex) {
-                showError(ex);
-                return null;
-            }
+            try { return new CashPayment(Double.parseDouble(cash)); }
+            catch (Exception ex) { showError(ex); return null; }
         } else {
             TextInputDialog t = new TextInputDialog();
             t.setHeaderText("M-Pesa code (10 chars):");
             String code = t.showAndWait().orElse(null);
             if (code == null) return null;
-            try {
-                return new MpesaPayment(code);
-            } catch (Exception ex) {
-                showError(ex);
-                return null;
-            }
+            try { return new MpesaPayment(code); }
+            catch (Exception ex) { showError(ex); return null; }
         }
     }
 
