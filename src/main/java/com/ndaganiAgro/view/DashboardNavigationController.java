@@ -2,64 +2,112 @@ package com.ndaganiAgro.view;
 
 import com.ndaganiAgro.model.Role;
 import com.ndaganiAgro.model.User;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
-// TASK 2(b): menu items shown/disabled by role
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+// TASK 2(b): the SHELL. Only the CENTER swaps; menus show/hide per role.
 public class DashboardNavigationController {
-    @FXML private Button sellBtn, viewStockBtn, syncBtn, backOfficeBtn, profileBtn;
-    @FXML private Label welcomeLabel;
+
+    @FXML private Label welcomeLabel, statusLabel, clockLabel;
+    @FXML private Button sellBtn, stockBtn, syncBtn, backOfficeBtn, profileBtn;
+    @FXML private StackPane contentArea;
 
     private User currentUser;
 
     public void setCurrentUser(User user) {
         this.currentUser = user;
         welcomeLabel.setText("Welcome " + user.getUsername() + " (" + user.getRole() + ")");
+        statusLabel.setText("Logged in as " + user.getUsername());
 
+        // TASK 2(b): role-based menu visibility
         Role r = user.getRole();
-        // Cashier can only sell
-        show(sellBtn, true);
-        // Supervisor + Admin can view stock and sync
-        show(viewStockBtn, r == Role.SUPERVISOR || r == Role.ADMIN);
-        show(syncBtn,      r == Role.SUPERVISOR || r == Role.ADMIN);
-        // Admin only: back office
+        show(sellBtn,       true);
+        show(stockBtn,      r == Role.SUPERVISOR || r == Role.ADMIN);
+        show(syncBtn,       r == Role.SUPERVISOR || r == Role.ADMIN);
         show(backOfficeBtn, r == Role.ADMIN);
         show(profileBtn,    true);
+
+        startClock();
+        showSell();   // default landing screen
     }
+
     private void show(Button b, boolean v) { b.setVisible(v); b.setManaged(v); }
 
-    @FXML private void openSell() {
-        try {
-            FXMLLoader l = new FXMLLoader(getClass().getResource("/view/PosView.fxml"));
-            Parent root = l.load();
-            PosController c = l.getController();
-            c.setCurrentUser(currentUser);
-            Stage stage = (Stage) sellBtn.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("POS - Sell");
-        } catch (Exception e) { e.printStackTrace(); }
+    // ---------- status bar helpers ----------
+
+    /** Lets any center-page controller say what's happening (e.g. "Sale saved"). */
+    public void setStatus(String msg) { statusLabel.setText(msg); }
+
+    private void startClock() {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("HH:mm:ss");
+        Timeline t = new Timeline(new KeyFrame(Duration.seconds(1), e ->
+                clockLabel.setText(LocalTime.now().format(fmt))));
+        t.setCycleCount(Timeline.INDEFINITE);
+        t.play();
     }
-    @FXML private void openStock() { /* simple read-only table - fill in later */ }
-    @FXML private void openSync() {
+
+    // ---------- center swap ----------
+
+    private void swap(String fxmlPath, String statusMsg) {
         try {
-            FXMLLoader l = new FXMLLoader(getClass().getResource("/view/SyncView.fxml"));
-            Parent root = l.load();
-            SyncController c = l.getController();
-            c.setCurrentUser(currentUser);
-            Stage stage = (Stage) syncBtn.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Sync with Head Office");
-        } catch (Exception e) { e.printStackTrace(); }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent view = loader.load();
+            Object controller = loader.getController();
+
+            // Pass current user AND this shell (so pages can update the status bar)
+            if (controller instanceof UserAware) {
+                ((UserAware) controller).setCurrentUser(currentUser);
+            }
+            if (controller instanceof ShellAware) {
+                ((ShellAware) controller).setShell(this);
+            }
+
+            contentArea.getChildren().setAll(view);
+            statusLabel.setText(statusMsg);
+        } catch (Exception e) {
+            Alert a = new Alert(Alert.AlertType.ERROR);
+            a.setHeaderText("Navigation error");
+            a.setContentText(fxmlPath + "\n" + e.getMessage());
+            a.showAndWait();
+        }
     }
-    @FXML private void openBackOffice() {
-        // TASK 5: Swing app launched from JavaFX dashboard (Admin only)
+
+    // ---------- menu handlers ----------
+
+    @FXML private void showSell()   { swap("/view/PosView.fxml",    "Point of Sale"); }
+    @FXML private void showStock()  { swap("/view/StockView.fxml",  "Stock Levels"); }
+    @FXML private void showSync()   { swap("/view/SyncView.fxml",   "Sync with Head Office"); }
+    @FXML private void showProfile(){ swap("/view/ProfileView.fxml","Profile"); }
+
+    @FXML
+    private void openBackOffice() {
+        // TASK 5: Swing app launched from the JavaFX shell (Admin only)
         javax.swing.SwingUtilities.invokeLater(
                 () -> new com.ndaganiAgro.backoffice.BackOfficeApp().setVisible(true));
+        statusLabel.setText("Back Office opened");
     }
-    @FXML private void openProfile() { /* optional */ }
+
+    @FXML
+    private void onLogout() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/LoginForm.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Ndagani Agrovet - Login");
+        } catch (Exception e) { e.printStackTrace(); }
+    }
 }
