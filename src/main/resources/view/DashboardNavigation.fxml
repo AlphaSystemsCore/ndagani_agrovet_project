@@ -2,20 +2,48 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.ndaganiAgro.view.DashboardNavigationController">
-    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-    <top><HBox alignment="CENTER">
-        <Label fx:id="welcomeLabel" style="-fx-font-size:16px;-fx-font-weight:bold;"/>
-    </HBox></top>
-    <center>
-        <VBox alignment="CENTER" spacing="12">
-            <Button fx:id="sellBtn"       text="Sell (POS)"       onAction="#openSell"/>
-            <Button fx:id="viewStockBtn"  text="View Stock"       onAction="#openStock"/>
-            <Button fx:id="syncBtn"       text="Sync with Head Office" onAction="#openSync"/>
-            <Button fx:id="backOfficeBtn" text="Open Back Office" onAction="#openBackOffice"/>
-            <Button fx:id="profileBtn"    text="Profile"          onAction="#openProfile"/>
+
+    <!-- TOP: header bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-background-color:#2e7d32; -fx-padding:10;">
+            <Label fx:id="welcomeLabel"
+                   style="-fx-text-fill:white; -fx-font-size:14px; -fx-font-weight:bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <!-- LEFT: role-based menu -->
+    <left>
+        <VBox spacing="6" prefWidth="180"
+              style="-fx-background-color:#eeeeee; -fx-padding:10;">
+            <Label text="MENU" style="-fx-font-weight:bold; -fx-text-fill:#555;"/>
+            <Button fx:id="sellBtn"       text="Sell (POS)"       maxWidth="Infinity" onAction="#showSell"/>
+            <Button fx:id="stockBtn"      text="View Stock"       maxWidth="Infinity" onAction="#showStock"/>
+            <Button fx:id="syncBtn"       text="Sync Head Office" maxWidth="Infinity" onAction="#showSync"/>
+            <Button fx:id="backOfficeBtn" text="Open Back Office" maxWidth="Infinity" onAction="#openBackOffice"/>
+            <Button fx:id="profileBtn"    text="Profile"          maxWidth="Infinity" onAction="#showProfile"/>
         </VBox>
+    </left>
+
+    <!-- CENTER: only this swaps -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color:#f5f5f5; -fx-padding:10;"/>
     </center>
+
+    <!-- BOTTOM: status bar -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-background-color:#dddddd; -fx-padding:5 10 5 10;">
+            <Label fx:id="statusLabel" text="Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="clockLabel" text=""/>
+        </HBox>
+    </bottom>
+
 </BorderPane>
