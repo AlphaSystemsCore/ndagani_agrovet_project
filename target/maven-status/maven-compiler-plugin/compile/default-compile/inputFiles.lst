@@ -8,6 +8,8 @@
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/backoffice/BackOfficeApp.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/model/PriceUpdate.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/dao/SaleDaoImpl.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/ShellAware.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/UserAware.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/dao/UserDaoImpl.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/dao/DBSetup.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/backoffice/ProductFormPanel.java
