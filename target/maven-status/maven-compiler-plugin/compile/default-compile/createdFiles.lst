@@ -20,6 +20,7 @@ com/ndaganiAgro/service/UserService.class
 com/ndaganiAgro/backoffice/ProductFormPanel.class
 com/ndaganiAgro/model/Product.class
 com/ndaganiAgro/view/PosController$2.class
+com/ndaganiAgro/view/StockController$3.class
 com/ndaganiAgro/service/LoginAttemptTracker$State.class
 com/ndaganiAgro/viewmodel/LoginViewModel.class
 com/ndaganiAgro/dao/DBSetup.class
@@ -29,7 +30,10 @@ com/ndaganiAgro/backoffice/DailySalesReportPanel.class
 com/ndaganiAgro/Main.class
 com/ndaganiAgro/view/PosController$1.class
 com/ndaganiAgro/rmi/HeadOfficeService.class
+com/ndaganiAgro/view/StockController.class
+com/ndaganiAgro/view/StockController$2.class
 com/ndaganiAgro/backoffice/PriceCellRenderer.class
+com/ndaganiAgro/view/ProfileController.class
 com/ndaganiAgro/view/DashboardNavigationController.class
 com/ndaganiAgro/view/LogInController.class
 com/ndaganiAgro/model/SaleItem.class
@@ -38,6 +42,7 @@ com/ndaganiAgro/backoffice/BackOfficeApp.class
 com/ndaganiAgro/viewmodel/PosViewModel.class
 com/ndaganiAgro/model/Sale.class
 com/ndaganiAgro/view/SyncController$1.class
+com/ndaganiAgro/view/StockController$1.class
 com/ndaganiAgro/rmi/RmiServer.class
 com/ndaganiAgro/dao/ProductDao.class
 com/ndaganiAgro/dao/SaleDaoImpl.class

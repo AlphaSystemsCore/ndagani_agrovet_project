@@ -14,6 +14,7 @@
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/dao/DBSetup.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/backoffice/ProductFormPanel.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/viewmodel/LoginViewModel.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/StockController.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/dao/ProductDao.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/Main.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/model/Payment.java
@@ -26,6 +27,7 @@
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/model/MpesaPayment.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/service/UserService.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/model/SaleItem.java
+/home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/ProfileController.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/DashboardNavigationController.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/view/SyncController.java
 /home/core/Desktop/ndagani_agrovet_project/src/main/java/com/ndaganiAgro/rmi/RmiServer.java
