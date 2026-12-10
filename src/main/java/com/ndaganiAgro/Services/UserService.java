@@ -25,7 +25,7 @@ public class UserService {
             }
     }
 
-    public int loginUser(String username, String password, Role role){
+    public User loginUser(String username, String password, Role role){
         if(username.isBlank() || password.isBlank() || role.name().isBlank()){
             throw new IllegalArgumentException("User fields can not be empty");
         }else{
@@ -33,11 +33,11 @@ public class UserService {
                 UserDao userDao = new UserDao();
                 User user = userDao.getUserByUsername(username);
                 if (PasswordHandler.checkPassword(password, user.getHashedPassword())){
-                    return user.getUserId();
+                    return user;
 
                 }
            
-            return  0;
+            return  null;
         }
     }
 

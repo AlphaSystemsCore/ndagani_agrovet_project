@@ -42,7 +42,7 @@ public class LogInController {
     @FXML 
     private void logInUser(){
         UserService userService = new UserService();
-        User user;
+    
       
         try{
             int userId = userService.loginUser(usernameText.getText(), passwordField.getText(), Role.valueOf(roleComboBox.getValue().toString()));
@@ -56,7 +56,7 @@ public class LogInController {
                             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/dashboard.fxml"));
                             Parent root = loader.load();
 
-                            DashboardController controller = loader.getController();
+                            DashboardNavigationController controller = loader.getController();
                             controller.setCurrentUser(user);
 
                             Stage stage = (Stage) usernameText.getScene().getWindow();
@@ -68,7 +68,8 @@ public class LogInController {
                             e.printStackTrace();
                         }
                 
-        }catch(Exception e){
+        }
+    }catch(Exception e){
             Alert alert = new Alert(AlertType.ERROR);
             alert.setContentText("An Error occured: " + e.getMessage());
             alert.showAndWait();
