@@ -11,22 +11,22 @@ import com.ndaganiAgro.dao.SaleDaoImpl;
 import com.ndaganiAgro.model.PriceUpdate;
 import com.ndaganiAgro.rmi.HeadOfficeService;
 
-
 /**
- * Service responsible for synchronizing local branch data with the head office via Java RMI.
- * <p>
- * Connects to the {@link HeadOfficeService} registry to pull updated product pricing
- * into the local database and submit the daily sales revenue total for the
- * {@code NDAGANI} branch.
- * </p>
+ * Syncs local branch prices and daily sales totals with the head office server over RMI.
  */
-
 public class SyncService {
     private static final String BRANCH = "NDAGANI";   // decision B
 
     private final ProductDao productDao = new ProductDaoImpl();
     private final SaleDao    saleDao    = new SaleDaoImpl();
 
+    /**
+     * Connects to the head office RMI service, updates local product prices,
+     * and submits today's total sales for the Ndagani branch.
+     *
+     * @return a summary message showing how many prices were updated and the total submitted
+     * @throws Exception if the RMI connection fails or a database error happens
+     */
     public String syncToday() throws Exception {
         HeadOfficeService svc = (HeadOfficeService) LocateRegistry.getRegistry("localhost", 1099)
                 .lookup("HeadOfficeService");
