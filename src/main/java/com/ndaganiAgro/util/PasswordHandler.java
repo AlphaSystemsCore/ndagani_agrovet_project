@@ -5,8 +5,6 @@ import javax.crypto.spec.PBEKeySpec;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-// TASK 2(a): PBKDF2 with per-user salt, stored as "iterations:salt:hash"
-// NO plaintext password is ever stored or compared.
 public final class PasswordHandler {
     private static final int ITERATIONS = 65_536;
     private static final int KEY_LENGTH = 256;   // bits
@@ -29,7 +27,6 @@ public final class PasswordHandler {
         byte[] salt = Base64.getDecoder().decode(parts[1]);
         byte[] want = Base64.getDecoder().decode(parts[2]);
         byte[] got  = pbkdf2(plain, salt, it);
-        // constant-time compare
         if (got.length != want.length) return false;
         int diff = 0;
         for (int i = 0; i < got.length; i++) diff |= got[i] ^ want[i];

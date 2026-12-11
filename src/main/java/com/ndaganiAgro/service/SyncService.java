@@ -11,7 +11,6 @@ import java.rmi.registry.LocateRegistry;
 import java.time.LocalDate;
 import java.util.List;
 
-// TASK 6(b): calls RMI, applies updates, submits total; used inside a javafx Task
 public class SyncService {
     private static final String BRANCH = "NDAGANI";   // decision B
 

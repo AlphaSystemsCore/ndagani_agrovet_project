@@ -11,7 +11,6 @@ import javafx.scene.control.ProgressIndicator;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-// TASK 6(b): sync in a background Task; on failure show "Head office offline"
 public class SyncController implements UserAware, ShellAware {
 
     @FXML private ProgressIndicator progress;
@@ -58,7 +57,6 @@ public class SyncController implements UserAware, ShellAware {
             progress.setVisible(false);
             Throwable ex = task.getException();
 
-            // TASK 6(b): explicitly show "Head office offline" and keep working
             statusLabel.setText("Head office offline");
             if (shell != null) shell.setStatus("Head office offline");
 

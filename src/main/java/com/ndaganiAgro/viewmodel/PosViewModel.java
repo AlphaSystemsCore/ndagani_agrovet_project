@@ -25,21 +25,21 @@ public class PosViewModel {
     public final BooleanProperty cartEmpty = new SimpleBooleanProperty(true);
 
     public PosViewModel() {
-        // TASK 3(b): total label always tracks cart
+        
         total.bind(Bindings.createDoubleBinding(
                 () -> cart.stream().mapToDouble(i -> i.getLineTotal().doubleValue()).sum(),
                 cart));
-        // TASK 3(b): checkout disabled while cart is empty
+     
         cartEmpty.bind(Bindings.isEmpty(cart));
     }
 
-    /** Add product with qty; validates against stock. Returns null on success, error text otherwise. */
+   
     public String addToCart(Product p, int quantity) {
         if (p == null) return "Select a product first";
         if (quantity <= 0) return "Quantity must be a positive whole number";
         if (quantity > p.getStock()) return "Quantity exceeds available stock (" + p.getStock() + ")";
 
-        // if already in cart, merge quantities
+        // if already in cart,merge quantities
         for (int i = 0; i < cart.size(); i++) {
             SaleItem it = cart.get(i);
             if (it.getProductId() == p.getProductId()) {

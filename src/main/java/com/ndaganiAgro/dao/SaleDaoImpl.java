@@ -9,7 +9,6 @@ import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// TASK 1(b)/(c): PreparedStatement everywhere; saveSale is transactional
 public class SaleDaoImpl implements SaleDao {
 
     @Override
@@ -17,9 +16,9 @@ public class SaleDaoImpl implements SaleDao {
         Connection c = null;
         try {
             c = DatabaseConnection.get();
-            c.setAutoCommit(false);   // TASK 1(c): begin transaction
+            c.setAutoCommit(false);   
 
-            // 1) Insert sales row
+            
             String sqlSale = "INSERT INTO sales (user_id, sale_time, payment_method, mpesa_code, total) VALUES (?,?,?,?,?)";
             int saleId;
             try (PreparedStatement ps = c.prepareStatement(sqlSale, Statement.RETURN_GENERATED_KEYS)) {
@@ -35,7 +34,7 @@ public class SaleDaoImpl implements SaleDao {
                 }
             }
 
-            // 2) Insert each sale_items row + reduce stock
+
             String sqlItem    = "INSERT INTO sale_items (sale_id, product_id, quantity, line_total) VALUES (?,?,?,?)";
             String sqlStock   = "UPDATE products SET stock = stock - ? WHERE product_id = ? AND stock >= ?";
             try (PreparedStatement itemPs  = c.prepareStatement(sqlItem);
@@ -48,7 +47,7 @@ public class SaleDaoImpl implements SaleDao {
                     itemPs.setBigDecimal(4, it.getLineTotal());
                     itemPs.executeUpdate();
 
-                    // This WHERE clause guarantees rollback when stock < qty
+                    
                     stockPs.setInt(1, it.getQuantity());
                     stockPs.setInt(2, it.getProductId());
                     stockPs.setInt(3, it.getQuantity());
@@ -59,12 +58,11 @@ public class SaleDaoImpl implements SaleDao {
                 }
             }
 
-            c.commit();                            // TASK 1(c): commit only if all steps succeeded
-            return saleId;
+            c.commit();                           
 
         } catch (Exception e) {
             if (c != null) {
-                try { c.rollback(); }              // TASK 1(c): rollback on any failure
+                try { c.rollback(); }              
                 catch (SQLException ignored) {}
             }
             throw new RuntimeException("saveSale rolled back: " + e.getMessage(), e);

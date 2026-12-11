@@ -5,7 +5,7 @@ import com.ndaganiAgro.model.User;
 import com.ndaganiAgro.service.UserService;
 import javafx.beans.property.*;
 
-// ViewModel only: holds state. No SQL. No FXML.
+
 public class LoginViewModel {
     public final StringProperty username = new SimpleStringProperty("");
     public final StringProperty password = new SimpleStringProperty("");
@@ -16,7 +16,7 @@ public class LoginViewModel {
 
     private final UserService userService = new UserService();
 
-    /** Returns logged-in user or null. Never throws. */
+   
     public User attemptLogin() {
         try {
             User u = userService.login(username.get(), password.get(), role.get());

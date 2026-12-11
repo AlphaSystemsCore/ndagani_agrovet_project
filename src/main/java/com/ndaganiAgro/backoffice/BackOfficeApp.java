@@ -3,18 +3,16 @@ package com.ndaganiAgro.backoffice;
 import javax.swing.*;
 import java.awt.*;
 
-// TASK 5(a): separate main class, EDT via invokeLater, JMenuBar,
-// product form with GridBagLayout inside BorderLayout
+
 public class BackOfficeApp extends JFrame {
     public BackOfficeApp() {
         setTitle("Ndagani Agrovet - Back Office");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);  // don't kill JavaFX
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);  
         setSize(1000, 700);
         setLocationRelativeTo(null);
 
         setJMenuBar(buildMenuBar());
 
-        // BorderLayout root
         setLayout(new BorderLayout());
 
         ProductFormPanel form = new ProductFormPanel();

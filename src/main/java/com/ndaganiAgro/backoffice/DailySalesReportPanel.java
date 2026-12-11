@@ -9,7 +9,6 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.util.Map;
 
-// TASK 5(c): SwingWorker with publish/process, JProgressBar, fill table in done()
 public class DailySalesReportPanel extends JPanel {
     private final SaleDao saleDao = new SaleDaoImpl();
 

@@ -9,7 +9,6 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Statement;
 
-// Run once from the IDE. Loads schema.sql then seeds correct PBKDF2 hashes.
 public class DBSetup {
     public static void main(String[] args) throws Exception {
         // 1) Load schema.sql (splits on ';' at end-of-line)

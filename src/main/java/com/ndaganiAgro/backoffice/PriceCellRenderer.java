@@ -5,7 +5,6 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.math.BigDecimal;
 
-// TASK 5(b): price column -> "KES 1,250.00"; stock <= reorder -> red
 public class PriceCellRenderer extends DefaultTableCellRenderer {
 
     @Override
@@ -20,7 +19,6 @@ public class PriceCellRenderer extends DefaultTableCellRenderer {
             setText(value == null ? "" : value.toString());
         }
 
-        // Red for stock <= reorder_level (columns 4/5 are stock/reorder)
         int stock   = ((Number) table.getModel().getValueAt(row, 4)).intValue();
         int reorder = ((Number) table.getModel().getValueAt(row, 5)).intValue();
         if (!isSelected) {

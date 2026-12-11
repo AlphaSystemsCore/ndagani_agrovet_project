@@ -1,6 +1,5 @@
 package com.ndaganiAgro.model;
 
-// TASK 2(a): role enum is CASHIER / SUPERVISOR / ADMIN per schema
 public class User {
     private final int userId;
     private final String username;

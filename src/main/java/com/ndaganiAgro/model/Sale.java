@@ -5,11 +5,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class Sale {
-    private final int saleId;               // 0 until saved
+    private final int saleId;              
     private final int userId;
     private final LocalDateTime saleTime;
     private final String paymentMethod;     // "CASH" or "MPESA"
-    private final String mpesaCode;         // may be null
+    private final String mpesaCode;         
     private final BigDecimal total;
     private final List<SaleItem> items;
 

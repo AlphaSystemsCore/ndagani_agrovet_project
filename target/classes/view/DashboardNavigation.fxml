@@ -6,47 +6,56 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.ndaganiAgro.view.DashboardNavigationController"
-            prefWidth="1100" prefHeight="700">
+            prefWidth="1100" prefHeight="700"
+            style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #FFFDFB;">
 
-    <!-- TOP: header bar -->
+
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10"
-              style="-fx-background-color:#2e7d32; -fx-padding:10;">
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: linear-gradient(to right, #E65100, #F57C00); -fx-padding: 12 20 12 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 6, 0, 0, 2);">
             <Label fx:id="welcomeLabel"
-                   style="-fx-text-fill:white; -fx-font-size:14px; -fx-font-weight:bold;"/>
+                   text="Ndagani Agro POS"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Logout" onAction="#onLogout"/>
+            <Button text="Logout" onAction="#onLogout" styleClass="logout-btn"
+                    style="-fx-background-color: rgba(255, 255, 255, 0.18); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 6 16; -fx-cursor: hand;"/>
         </HBox>
     </top>
 
-    <!-- LEFT: role-based menu -->
+
     <left>
-        <VBox spacing="6" prefWidth="180"
-              style="-fx-background-color:#eeeeee; -fx-padding:10;">
-            <Label text="MENU" style="-fx-font-weight:bold; -fx-text-fill:#555;"/>
-            <Button fx:id="sellBtn"       text="Sell (POS)"       maxWidth="Infinity" onAction="#showSell"/>
-            <Button fx:id="stockBtn"      text="View Stock"       maxWidth="Infinity" onAction="#showStock"/>
-            <Button fx:id="syncBtn"       text="Sync Head Office" maxWidth="Infinity" onAction="#showSync"/>
-            <Button fx:id="backOfficeBtn" text="Open Back Office" maxWidth="Infinity" onAction="#openBackOffice"/>
-            <Button fx:id="profileBtn"    text="Profile"          maxWidth="Infinity" onAction="#showProfile"/>
+        <VBox spacing="8" prefWidth="200"
+              style="-fx-background-color: #FFF3E0; -fx-padding: 16 12; -fx-border-color: #FFE0B2; -fx-border-width: 0 1 0 0;">
+            <Label text="NAVIGATION" 
+                   style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #E65100; -fx-padding: 0 0 6 8;"/>
+            
+            <Button fx:id="sellBtn" text="Sell (POS)" maxWidth="Infinity" onAction="#showSell" styleClass="menu-btn"/>
+            <Button fx:id="stockBtn" text="View Stock" maxWidth="Infinity" onAction="#showStock" styleClass="menu-btn"/>
+            <Button fx:id="syncBtn" text="Sync Head Office" maxWidth="Infinity" onAction="#showSync" styleClass="menu-btn"/>
+            <Button fx:id="backOfficeBtn" text="Open Back Office" maxWidth="Infinity" onAction="#openBackOffice" styleClass="menu-btn"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator style="-fx-background-color: #FFE0B2;"/>
+            
+            <Button fx:id="profileBtn" text="Profile" maxWidth="Infinity" onAction="#showProfile" styleClass="menu-btn"/>
         </VBox>
     </left>
 
-    <!-- CENTER: only this swaps; must grow in both directions -->
+
     <center>
         <StackPane fx:id="contentArea"
                    prefWidth="900" prefHeight="600"
                    minWidth="400" minHeight="300"
-                   style="-fx-background-color:#f5f5f5; -fx-padding:10;"/>
+                   style="-fx-background-color: #FAFAFA; -fx-padding: 18;"/>
     </center>
 
-    <!-- BOTTOM: status bar -->
+ 
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="10"
-              style="-fx-background-color:#dddddd; -fx-padding:5 10 5 10;">
-            <Label fx:id="statusLabel" text="Ready"/>
+              style="-fx-background-color: #263238; -fx-padding: 6 20 6 20;">
+            <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: #ECEFF1; -fx-font-size: 12px;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="clockLabel" text=""/>
+            <Label fx:id="clockLabel" text="" style="-fx-text-fill: #FFB74D; -fx-font-weight: bold; -fx-font-size: 12px;"/>
         </HBox>
     </bottom>
 

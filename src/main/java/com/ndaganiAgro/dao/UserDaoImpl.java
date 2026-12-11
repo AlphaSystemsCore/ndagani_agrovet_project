@@ -7,7 +7,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-// TASK 1(b): every query is a PreparedStatement
 public class UserDaoImpl implements UserDao {
 
     @Override

@@ -6,7 +6,6 @@ import com.ndaganiAgro.model.Role;
 import com.ndaganiAgro.model.User;
 import com.ndaganiAgro.util.PasswordHandler;
 
-// Business rules: credentials check, 3-attempt lockout per username
 public class UserService {
     private final UserDao userDao = new UserDaoImpl();
     private final LoginAttemptTracker tracker = new LoginAttemptTracker();

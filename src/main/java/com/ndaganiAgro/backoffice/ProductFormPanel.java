@@ -8,7 +8,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
 
-// TASK 5(a): GridBagLayout for the form, JTable in the same panel
 public class ProductFormPanel extends JPanel {
     private final ProductDao dao = new ProductDaoImpl();
     private final ProductTableModel model = new ProductTableModel();
@@ -24,7 +23,7 @@ public class ProductFormPanel extends JPanel {
     public ProductFormPanel() {
         setLayout(new BorderLayout(8, 8));
 
-        // --- form (GridBagLayout) ---
+      
         JPanel form = new JPanel(new GridBagLayout());
         GridBagConstraints g = new GridBagConstraints();
         g.insets = new Insets(4,4,4,4);
@@ -49,12 +48,12 @@ public class ProductFormPanel extends JPanel {
 
         add(form, BorderLayout.NORTH);
 
-        // --- table ---
+        //  table 
         table.getColumnModel().getColumn(3).setCellRenderer(new PriceCellRenderer());
         table.getColumnModel().getColumn(4).setCellRenderer(new PriceCellRenderer());
         add(new JScrollPane(table), BorderLayout.CENTER);
 
-        // --- actions ---
+        // actions 
         addBtn.addActionListener(e -> doAdd());
         editBtn.addActionListener(e -> doEdit());
         delBtn.addActionListener(e -> doDelete());

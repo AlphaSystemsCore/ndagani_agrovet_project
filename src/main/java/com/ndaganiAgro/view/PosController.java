@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// TASK 3: controller has NO SQL — it calls DAOs from Tasks only
 public class PosController implements UserAware, ShellAware {
 
     @FXML private TextField searchField, quantityField;
@@ -37,7 +36,6 @@ public class PosController implements UserAware, ShellAware {
     private User currentUser;
     private DashboardNavigationController shell;
 
-    // ---------- shell wiring ----------
 
     @Override
     public void setCurrentUser(User user) { this.currentUser = user; }
@@ -45,7 +43,6 @@ public class PosController implements UserAware, ShellAware {
     @Override
     public void setShell(DashboardNavigationController shell) { this.shell = shell; }
 
-    // ---------- lifecycle ----------
 
     @FXML
     public void initialize() {
@@ -212,13 +209,9 @@ public class PosController implements UserAware, ShellAware {
         }
     }
 
-    // ---------- helpers ----------
-
-    /** Starts the Task; hides the spinner when it finishes (any reason). */
+    //helpers 
     private void runWithSpinner(Task<?> t) {
         progress.setVisible(true);
-        // DO NOT setOnSucceeded/setOnFailed here — the caller already set them.
-        // Observing runningProperty() is safe: multiple listeners are allowed.
         t.runningProperty().addListener((obs, was, isRunning) -> {
             if (!isRunning) progress.setVisible(false);
         });

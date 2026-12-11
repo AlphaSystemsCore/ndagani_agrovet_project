@@ -9,7 +9,6 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-// TASK 1(b): PreparedStatement everywhere
 public class ProductDaoImpl implements ProductDao {
 
     private Product map(ResultSet rs) throws Exception {

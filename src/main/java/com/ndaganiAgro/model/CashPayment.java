@@ -3,7 +3,6 @@ package com.ndaganiAgro.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-// TASK 4: CashPayment computes change
 public class CashPayment extends Payment {
     private final double cashTendered;
 

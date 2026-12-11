@@ -3,7 +3,6 @@ package com.ndaganiAgro.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-// TASK 4: immutable — all fields final, no setters, defensive copies not needed for primitives
 public final class Receipt {
     private final String method;
     private final BigDecimal amountPaid;

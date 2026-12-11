@@ -20,7 +20,6 @@ import javafx.scene.control.TextField;
 import java.math.BigDecimal;
 import java.util.List;
 
-// TASK 2(b): View Stock page — supervisor + admin only (gated in the shell)
 public class StockController implements UserAware, ShellAware {
 
     @FXML private TextField filterField;
@@ -51,7 +50,6 @@ public class StockController implements UserAware, ShellAware {
             return new SimpleStringProperty(p.getStock() <= p.getReorderLevel() ? "LOW" : "OK");
         });
 
-        // Currency rendering for price column
         cPrice.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(Number v, boolean empty) {
                 super.updateItem(v, empty);
@@ -60,7 +58,6 @@ public class StockController implements UserAware, ShellAware {
             }
         });
 
-        // Red status cell when stock is low
         cStatus.setCellFactory(col -> new TableCell<>() {
             @Override protected void updateItem(String v, boolean empty) {
                 super.updateItem(v, empty);
@@ -72,7 +69,6 @@ public class StockController implements UserAware, ShellAware {
 
         table.setItems(rows);
 
-        // Live filter
         filterField.textProperty().addListener((o, ov, nv) -> applyFilter(nv));
 
         onRefresh();
@@ -116,7 +112,6 @@ public class StockController implements UserAware, ShellAware {
     }
 
     private void runInBackground(Task<?> t) {
-        // Do not touch onSucceeded/onFailed — caller owns them
         new Thread(t, "stock-task").start();
     }
 
