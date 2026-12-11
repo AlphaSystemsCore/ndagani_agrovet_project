@@ -5,8 +5,24 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
 import java.math.BigDecimal;
 
+/**
+ * Custom table cell renderer for formatting prices in KES and highlighting
+ * low-stock products in red.
+ */
 public class PriceCellRenderer extends DefaultTableCellRenderer {
 
+    /**
+     * Formats the cell value as Kenyan Shillings (KES) and changes the text color
+     * to red if the product stock is at or below its reorder level.
+     *
+     * @param table      the JTable being rendered
+     * @param value      the value to display in the cell
+     * @param isSelected true if the cell is selected
+     * @param hasFocus   true if the cell has focus
+     * @param row        the row index of the cell
+     * @param col        the column index of the cell
+     * @return the component used to draw the cell
+     */
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value,
                                                    boolean isSelected, boolean hasFocus,

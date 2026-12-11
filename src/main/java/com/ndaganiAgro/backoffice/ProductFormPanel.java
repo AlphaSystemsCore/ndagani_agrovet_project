@@ -8,6 +8,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
 
+/**
+ * Swing panel providing a back-office user interface for managing product inventory.
+ * <p>
+ * Displays a form for adding, editing, and deleting {@link Product} records alongside
+ * a live {@link JTable} backed by {@link ProductTableModel} and {@link ProductDao}.
+ * Selecting a row in the table automatically populates the input fields for quick editing.
+ * </p>
+ */
 public class ProductFormPanel extends JPanel {
     private final ProductDao dao = new ProductDaoImpl();
     private final ProductTableModel model = new ProductTableModel();
@@ -20,6 +28,14 @@ public class ProductFormPanel extends JPanel {
     private final JTextField reorderField = new JTextField(5);
     private final JTextField idField    = new JTextField(3);
 
+    /**
+     * Constructs and initializes the product management panel.
+     * <p>
+     * Sets up the input form layout, action buttons ({@code Add}, {@code Edit}, and
+     * {@code Delete}), custom table cell renderers, row-selection listeners, and loads
+     * the initial product list from the database.
+     * </p>
+     */
     public ProductFormPanel() {
         setLayout(new BorderLayout(8, 8));
 

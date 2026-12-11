@@ -9,7 +9,28 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Statement;
 
+/**
+ * Utility class responsible for initializing the database schema and seeding default user accounts.
+ * <p>
+ * Executes DDL statements from {@code schema.sql} on the classpath and ensures default
+ * system accounts ({@code cashier}, {@code supervisor}, and {@code admin}) exist with
+ * properly hashed PBKDF2 passwords.
+ * </p>
+ */
 public class DBSetup {
+
+    /**
+     * Entry point for running the database initialization and user seeding routine.
+     * <p>
+     * Reads {@code schema.sql}, splits statements on end-of-line semicolons to execute
+     * them sequentially against the database, and updates or inserts default seed users
+     * with hashed credentials.
+     * </p>
+     *
+     * @param args command-line arguments (not used)
+     * @throws Exception if {@code schema.sql} is missing from the classpath, a database
+     *                   connection fails, or any SQL execution error occurs
+     */
     public static void main(String[] args) throws Exception {
         // 1) Load schema.sql (splits on ';' at end-of-line)
         try (InputStream in = DBSetup.class.getClassLoader().getResourceAsStream("schema.sql")) {
@@ -24,7 +45,6 @@ public class DBSetup {
         }
         System.out.println("Schema loaded.");
 
-        // 2) Fix the seed users' hashes with real PBKDF2
         UserDao dao = new UserDaoImpl();
         fixPassword(dao, "cashier",    "cashier123", Role.CASHIER);
         fixPassword(dao, "supervisor", "super123",   Role.SUPERVISOR);

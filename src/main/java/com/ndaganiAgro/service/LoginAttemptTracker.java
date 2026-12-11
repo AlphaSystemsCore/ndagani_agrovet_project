@@ -4,7 +4,15 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
-// TASK 2(b): 3 failed attempts -> lock 30 seconds
+
+/**
+ * Tracks failed authentication attempts per user and enforces temporary account lockouts.
+ * <p>
+ * Monitors consecutive failed login attempts in memory, locking a username for
+ * 30 seconds after 3 failed attempts to mitigate brute-force login attacks.
+ * </p>
+ */
+
 public class LoginAttemptTracker {
     private static final int MAX = 3;
     private static final long LOCK_SECONDS = 30;

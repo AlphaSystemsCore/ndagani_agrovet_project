@@ -9,6 +9,10 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.util.Map;
 
+/**
+ * Swing panel for viewing the daily sales report by date.
+ * Uses a SwingWorker to load sales data in the background and update the progress bar.
+ */
 public class DailySalesReportPanel extends JPanel {
     private final SaleDao saleDao = new SaleDaoImpl();
 
@@ -19,6 +23,10 @@ public class DailySalesReportPanel extends JPanel {
             new Object[]{"Product","Qty Sold","Amount (KES)"}, 0);
     private final JTable table = new JTable(model);
 
+    /**
+     * Creates the daily sales report panel with the date input, load button,
+     * progress bar, and report table.
+     */
     public DailySalesReportPanel() {
         setLayout(new BorderLayout(8, 8));
 

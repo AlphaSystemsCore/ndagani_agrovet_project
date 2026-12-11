@@ -3,8 +3,15 @@ package com.ndaganiAgro.backoffice;
 import javax.swing.*;
 import java.awt.*;
 
-
+/**
+ * Main Swing window for the Ndagani Agrovet back-office module.
+ * Provides tabs for managing products and viewing daily sales reports.
+ */
 public class BackOfficeApp extends JFrame {
+
+    /**
+     * Sets up the back-office frame, menu bar, and tabbed panes.
+     */
     public BackOfficeApp() {
         setTitle("Ndagani Agrovet - Back Office");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);  
@@ -33,6 +40,11 @@ public class BackOfficeApp extends JFrame {
         return bar;
     }
 
+    /**
+     * Launches the back-office Swing application on the Event Dispatch Thread.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new BackOfficeApp().setVisible(true));
     }

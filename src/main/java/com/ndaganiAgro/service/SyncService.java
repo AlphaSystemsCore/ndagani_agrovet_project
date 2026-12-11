@@ -1,5 +1,9 @@
 package com.ndaganiAgro.service;
 
+import java.rmi.registry.LocateRegistry;
+import java.time.LocalDate;
+import java.util.List;
+
 import com.ndaganiAgro.dao.ProductDao;
 import com.ndaganiAgro.dao.ProductDaoImpl;
 import com.ndaganiAgro.dao.SaleDao;
@@ -7,9 +11,15 @@ import com.ndaganiAgro.dao.SaleDaoImpl;
 import com.ndaganiAgro.model.PriceUpdate;
 import com.ndaganiAgro.rmi.HeadOfficeService;
 
-import java.rmi.registry.LocateRegistry;
-import java.time.LocalDate;
-import java.util.List;
+
+/**
+ * Service responsible for synchronizing local branch data with the head office via Java RMI.
+ * <p>
+ * Connects to the {@link HeadOfficeService} registry to pull updated product pricing
+ * into the local database and submit the daily sales revenue total for the
+ * {@code NDAGANI} branch.
+ * </p>
+ */
 
 public class SyncService {
     private static final String BRANCH = "NDAGANI";   // decision B

@@ -7,12 +7,18 @@ import com.ndaganiAgro.model.User;
 import com.ndaganiAgro.util.PasswordHandler;
 
 /**
- * Service class responsible for user authentication and session-related business logic.
- * <p>
- * Handles credential verification, role validation, and brute-force login protection
- * via {@link LoginAttemptTracker}.
- * </p>
+ * Authenticates a user based on their username, plaintext password, and assigned role.
+ *
+ * @param username      the unique username of the user attempting to log in
+ * @param plainPassword the raw, unhashed password entered by the user
+ * @param role          the expected {@link Role} associated with the user account
+ * @return the authenticated {@link User} object if credentials and role are valid
+ * @throws IllegalArgumentException if {@code username} or {@code plainPassword} is null/blank,
+ *                                  or if authentication fails
+ * @throws IllegalStateException    if the user account is currently locked out
  */
+
+
 
 public class UserService {
     private final UserDao userDao = new UserDaoImpl();
